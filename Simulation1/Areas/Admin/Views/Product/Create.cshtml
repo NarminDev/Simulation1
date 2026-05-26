@@ -1,0 +1,96 @@
+﻿@using Simulation1.Areas.Admin.ViewModels.Product
+@model CreateProductVM
+
+
+<h2>Create Product</h2>
+
+<form method="post" enctype="multipart/form-data">
+
+    <table class="table table-bordered">
+
+        <tr>
+            <td>Name</td>
+
+            <td>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Game Id</td>
+
+            <td>
+                <input asp-for="GameId" class="form-control" />
+                <span asp-validation-for="GameId" class="text-danger"></span>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Description</td>
+
+            <td>
+                <textarea asp-for="Description"
+                          class="form-control"></textarea>
+
+                <span asp-validation-for="Description"
+                      class="text-danger"></span>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Price</td>
+
+            <td>
+                <input asp-for="Price" class="form-control" />
+                <span asp-validation-for="Price"
+                      class="text-danger"></span>
+            </td>
+        </tr>
+
+        <tr>
+            <td>Category</td>
+
+            <td>
+
+                <select asp-for="CategoryId"
+                        class="form-control">
+
+                    @foreach (var item in ViewBag.Categories)
+                    {
+                        <option value="@item.Id">
+                            @item.Name
+                        </option>
+                    }
+
+                </select>
+
+            </td>
+        </tr>
+
+        <tr>
+            <td>Image</td>
+
+            <td>
+                <input asp-for="ImageFile"
+                       class="form-control" />
+
+                <span asp-validation-for="ImageFile"
+                      class="text-danger"></span>
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="2">
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Create
+                </button>
+
+            </td>
+        </tr>
+
+    </table>
+
+</form>
